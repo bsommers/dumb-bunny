@@ -221,21 +221,27 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">SECTOR 02 // REAL-TIME GEOMETRY GRID</div>
-            <h2 class="section-title">Interactive Zero-Dependency 3D STL Inspector</h2>
+            <h2 class="section-title">Interactive Zero-Dependency 3D Inspector (GLB + STL)</h2>
           </div>
           <p class="section-sub">
-            Drag to orbit, scroll to zoom, switch between the full 184 mm restored figurine and the standalone symmetric replacement face mask, and toggle between Bionic Studio, TRON Neon Grid, and Wireframe X-Ray shaders.
+            Drag to orbit, scroll to zoom, inspect the full-color textured PBR <code>.glb</code>, watertight 184 mm figurine STL, 3.5 mm replacement mask, or 2.0 mm hollow prosthetic shell, and switch between Bionic Studio, TRON Neon Grid, and Wireframe shaders.
           </p>
         </div>
 
         <div class="hud-panel viewer-wrap">
           <div class="viewer-toolbar">
             <div class="btn-group" role="group" aria-label="Select 3D model">
-              <button type="button" class="toggle-btn active" data-stl-model="full" aria-pressed="true">
-                🐇 Full Figurine (184 mm)
+              <button type="button" class="toggle-btn active" data-stl-model="textured" aria-pressed="true">
+                🎨 Full-Color (.glb)
+              </button>
+              <button type="button" class="toggle-btn" data-stl-model="full" aria-pressed="false">
+                🐇 Full STL (184 mm)
               </button>
               <button type="button" class="toggle-btn" data-stl-model="mask" aria-pressed="false">
-                🎭 Repaired Face Mask (0.0029 mm RMS)
+                🎭 Mask 3.5 mm
+              </button>
+              <button type="button" class="toggle-btn" data-stl-model="prosthetic" aria-pressed="false">
+                🩺 Prosthetic 2.0 mm
               </button>
             </div>
 
@@ -582,10 +588,10 @@
               <!-- Node 5: Deliverables -->
               <rect x="966" y="56" width="136" height="136" rx="10" fill="#0b1428" stroke="#fbbf24" stroke-width="1.5" />
               <text x="1034" y="84" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace,monospace" font-size="10.5" font-weight="700">5. READY</text>
-              <text x="1034" y="110" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">2× .STL (mm)</text>
-              <text x="1034" y="132" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="11">.OBJ + .MTL</text>
-              <text x="1034" y="154" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="11">.BLEND (5.0)</text>
-              <text x="1034" y="176" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10">GitHub Pages</text>
+              <text x="1034" y="108" text-anchor="middle" fill="#f0f6fc" font-family="ui-monospace,monospace" font-size="11" font-weight="700">3× .STL · .3MF</text>
+              <text x="1034" y="130" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="11">.GLB · .OBJ</text>
+              <text x="1034" y="152" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace,monospace" font-size="11">.BLEND (5.0)</text>
+              <text x="1034" y="174" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10">GitHub Pages</text>
 
               <!-- Arrows -->
               <path d="M 180 112 L 224 72" fill="none" stroke="#00e5ff" stroke-width="1.8" marker-end="url(#arrow-cyan)" />
@@ -623,6 +629,27 @@
                     <td><span class="badge-pass">WATERTIGHT ✓</span></td>
                   </tr>
                   <tr>
+                    <td><code>output/dumb_bunny_face_prosthetic_2mm.stl</code></td>
+                    <td>7.35 MB</td>
+                    <td>154,184 tris · 1 shell (Euler χ=2) · <strong>0.0015 mm X-RMS</strong></td>
+                    <td>58.50 × 25.64 × 56.39 mm · <strong>5.763 cm³</strong> (2.0 mm wall)</td>
+                    <td><span class="badge-pass">WATERTIGHT ✓</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>output/dumb_bunny_repaired.3mf</code></td>
+                    <td>2.74 MB</td>
+                    <td>223,404 tris · 3 multicolor zones (0 boundary / 0 non-manifold)</td>
+                    <td>140.00 × 95.60 × 185.54 mm · AMS/MMU ready</td>
+                    <td><span class="badge-pass">3-COLOR ✓</span></td>
+                  </tr>
+                  <tr>
+                    <td><code>output/dumb_bunny_repaired.glb</code></td>
+                    <td>2.36 MB</td>
+                    <td>glTF 2.0 binary · 9 PBR parts · 74,656 tris · Y-up</td>
+                    <td>Embedded lossless <code>face_repaired.png</code> + PBR mats</td>
+                    <td><span class="badge-pass">PBR GLB ✓</span></td>
+                  </tr>
+                  <tr>
                     <td><code>output/dumb_bunny_repaired.obj</code> + <code>.mtl</code></td>
                     <td>5.22 MB</td>
                     <td>37,346 verts · 37,952 UV faces · 9 named parts · 3 PBR mats</td>
@@ -631,9 +658,9 @@
                   </tr>
                   <tr>
                     <td><code>models/dumb_bunny.blend</code></td>
-                    <td>4.94 MB</td>
+                    <td>5.20 MB</td>
                     <td>Valid <code>zstd</code>-compressed Blender 5.0.1 master scene</td>
-                    <td>Packed textures, 3-point AgX lights &amp; 4-view ortho rig</td>
+                    <td>Packed textures, 3-point AgX lights, masks &amp; 4-view rig</td>
                     <td><span class="badge-pass">PASS ✓</span></td>
                   </tr>
                 </tbody>
@@ -672,15 +699,30 @@ python3 src/verify_prototype.py                 # Re-verify watertight STLs &amp
               </div>
 
               <div class="print-box">
-                <h3>Option B: Resin / SLA &amp; Standalone Face Mask</h3>
-                <div class="print-spec-line">dumb_bunny_face_mask_repaired.stl · 58.56 × 26.84 × 56.47 mm · 10.170 cm³</div>
+                <h3>Option B: Replacement Masks &amp; 2.0 mm Prosthetic Shell</h3>
+                <div class="print-spec-line">3.5 mm mask (10.17 cm³) · 2.0 mm hollow prosthetic shell (5.76 cm³)</div>
                 <div class="table-scroll">
                   <table class="data-table">
                     <tbody>
-                      <tr><th>Full Figurine SLA</th><td>Tilt <strong>25°–30° backward</strong> (zero supports on face!), 2.5 mm hollow + 4 mm bottom drain holes</td></tr>
-                      <tr><th>Face Mask SLA</th><td>Tilt 15°–20° back, <strong>0.03 mm layers</strong>, medium supports on concave rear only</td></tr>
-                      <tr><th>Face Mask FDM</th><td>0.08–0.12 mm layers — try <strong>TPU 95A</strong> for authentic vintage rubber squish!</td></tr>
-                      <tr><th>Symmetry Lock</th><td>Pre-remesh <code>-X → +X</code> mirror bisect = <strong>0.0029 mm RMS</strong> (0.005% of width)</td></tr>
+                      <tr><th>2.0 mm Prosthetic</th><td><code>dumb_bunny_face_prosthetic_2mm.stl</code> — feathered rim, <strong>0.0015 mm X-RMS</strong>, ideal thin resin/TPU overlay</td></tr>
+                      <tr><th>3.5 mm Face Mask</th><td><code>dumb_bunny_face_mask_repaired.stl</code> — extra-rigid structural replacement shell (0.0029 mm X-RMS)</td></tr>
+                      <tr><th>SLA / Resin Print</th><td>Tilt 15°–20° back, <strong>0.03 mm layers</strong>, medium supports on concave rear cavity only</td></tr>
+                      <tr><th>FDM / Flexible TPU</th><td>0.08–0.12 mm layers — try <strong>TPU 95A</strong> or soft resin for authentic vintage rubber squish!</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="print-box" style="grid-column: 1 / -1;">
+                <h3>Option C: Multicolor AMS / MMU Assembly (.3mf)</h3>
+                <div class="print-spec-line">dumb_bunny_repaired.3mf · 140.00 × 95.60 × 185.54 mm · 3 pre-mapped watertight color zones</div>
+                <div class="table-scroll">
+                  <table class="data-table">
+                    <tbody>
+                      <tr><th>Slicer Import</th><td>Drop directly into <strong>Bambu Studio</strong>, <strong>OrcaSlicer</strong>, or <strong>PrusaSlicer</strong> as a single locked multi-part object (<code>Z = 0.000 mm</code>)</td></tr>
+                      <tr><th>Slot 1 · Pink Velour</th><td><code>DumbBunny_PinkVelour</code> (<code>#967274</code>) — Matte Dusty-Rose PLA for hood, pleated collar &amp; torso</td></tr>
+                      <tr><th>Slot 2 · Olive Cloth</th><td><code>DumbBunny_OliveCloth</code> (<code>#856845</code>) — Matte Aged Olive / Khaki PLA for arms, feet &amp; floppy ears</td></tr>
+                      <tr><th>Slot 3 · Rubber Face</th><td><code>DumbBunny_RubberFace</code> (<code>#C5A179</code>) — Silk/Satin Warm Peach PLA (paint eyes &amp; button nose after printing)</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -748,6 +790,33 @@ python3 src/verify_prototype.py                 # Re-verify watertight STLs &amp
 
               <article class="download-card">
                 <div>
+                  <h3>dumb_bunny_face_prosthetic_2mm.stl</h3>
+                  <p>Ultra-thin 2.0 mm hollow prosthetic face overlay shell (154,184 tris, 5.76 cm³, 0.0015 mm X-symmetry RMS).</p>
+                </div>
+                <div class="download-meta"><span>7.35 MB · Binary STL (mm)</span><span>2.0 MM SHELL ✓</span></div>
+                <a class="btn btn-pink" href="https://github.com/bsommers/dumb-bunny/raw/main/output/dumb_bunny_face_prosthetic_2mm.stl">Download 2 mm Prosthetic ⬇</a>
+              </article>
+
+              <article class="download-card">
+                <div>
+                  <h3>dumb_bunny_repaired.3mf</h3>
+                  <p>Multicolor AMS/MMU 3MF assembly (3 pre-colored watertight zones: Pink Velour, Olive Cloth &amp; Rubber Face).</p>
+                </div>
+                <div class="download-meta"><span>2.74 MB · Multicolor 3MF</span><span>AMS / MMU ✓</span></div>
+                <a class="btn btn-primary" href="https://github.com/bsommers/dumb-bunny/raw/main/output/dumb_bunny_repaired.3mf">Download Multicolor .3MF ⬇</a>
+              </article>
+
+              <article class="download-card">
+                <div>
+                  <h3>dumb_bunny_repaired.glb</h3>
+                  <p>Full-color PBR glTF 2.0 binary with embedded lossless repaired face texture — ready for AR, web &amp; macOS Quick Look.</p>
+                </div>
+                <div class="download-meta"><span>2.36 MB · glTF 2.0 Binary</span><span>FULL COLOR ✓</span></div>
+                <a class="btn btn-primary" href="https://github.com/bsommers/dumb-bunny/raw/main/output/dumb_bunny_repaired.glb">Download Textured .GLB ⬇</a>
+              </article>
+
+              <article class="download-card">
+                <div>
                   <h3>dumb_bunny_repaired.obj</h3>
                   <p>Textured 9-part Wavefront OBJ (37,952 UV faces). Grab companion <code>.mtl</code> &amp; <code>face_repaired.png</code> alongside.</p>
                 </div>
@@ -762,9 +831,9 @@ python3 src/verify_prototype.py                 # Re-verify watertight STLs &amp
               <article class="download-card">
                 <div>
                   <h3>models/dumb_bunny.blend</h3>
-                  <p>Editable Blender 5.0.1 master scene with packed textures, PBR shaders, 3-point lighting &amp; 4-view ortho rig.</p>
+                  <p>Editable Blender 5.0.1 master scene with packed textures, PBR shaders, 3-point lighting, both masks &amp; 4-view rig.</p>
                 </div>
-                <div class="download-meta"><span>4.94 MB · Blender 5.0 (zstd)</span><span>PACKED ✓</span></div>
+                <div class="download-meta"><span>5.20 MB · Blender 5.0 (zstd)</span><span>PACKED ✓</span></div>
                 <a class="btn btn-ghost" href="https://github.com/bsommers/dumb-bunny/raw/main/models/dumb_bunny.blend">Download .BLEND ⬇</a>
               </article>
 

@@ -247,7 +247,8 @@ dumb-bunny/
 │       ├── stage2_body_hood.py            # Plush velour torso drapery & cinched hood collar
 │       ├── stage3_limbs_ears.py           # Olive-tan stuffed arms, feet & >=5.2mm floppy ears
 │       ├── stage4_face_symmetry.py        # Bionic symmetric face sculpt & standalone mask shell
-│       └── stage5_materials_export.py     # PBR nodes, turnaround renders, voxel remesh & export
+│       ├── stage5_materials_export.py     # PBR nodes, turnaround renders, voxel remesh & export
+│       └── stage6_print_upgrades.py       # 2.0 mm hollow prosthetic shell, full-color .glb & multicolor .3mf
 ├── tracker/
 │   ├── server.py                          # ThreadingHTTPServer (127.0.0.1:8765)
 │   ├── index.html                         # Bionic HUD + Collapsible Live Gantt Chart
@@ -256,18 +257,26 @@ dumb-bunny/
 │   ├── measurements.json                  # 24 vertical slices, landmarks & 6 sRGB color swatches
 │   ├── face_blueprint.json                # Normalized facial landmarks & symmetry telemetry
 │   ├── qa_report.json                     # Full binary STL, OBJ/MTL & .blend QA audit report
+│   ├── print_upgrades_report.json         # QA telemetry for 2.0 mm shell, .glb & multicolor .3mf
 │   ├── tracker_state.json                 # Complete mission timeline, logs & swarm state
 │   ├── ref_images/                        # Calibrated 600×800 RGBA ortho plates & calibration sheet
 │   └── textures/                          # Aligned damaged face, repair mask, repaired PNG & heightmap
 ├── models/
 │   └── dumb_bunny.blend                   # Packed Blender 5.0.1 master scene
 └── output/
-    ├── dumb_bunny_repaired.stl            # Watertight 180 mm full figurine (binary STL, mm)
-    ├── dumb_bunny_face_mask_repaired.stl  # Standalone symmetric replacement face mask (binary STL, mm)
+    ├── dumb_bunny_repaired.stl            # Watertight 184 mm full figurine (binary STL, mm)
+    ├── dumb_bunny_face_mask_repaired.stl  # Standalone 3.5 mm symmetric face mask (binary STL, mm)
+    ├── dumb_bunny_face_prosthetic_2mm.stl # Ultra-thin 2.0 mm hollow prosthetic face shell (binary STL, mm)
+    ├── dumb_bunny_repaired.3mf            # 3-color AMS/MMU printable assembly (Pink Velour, Olive Cloth, Rubber Face)
+    ├── dumb_bunny_repaired.glb            # Full-color PBR glTF 2.0 binary with embedded face texture
     ├── dumb_bunny_repaired.obj            # Textured multi-part studio mesh (Wavefront OBJ)
     ├── dumb_bunny_repaired.mtl            # PBR material library
     └── face_repaired.png                  # Companion 1024×1024 repaired vinyl face texture
 ```
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).
 
 ---
 

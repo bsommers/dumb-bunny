@@ -1,0 +1,47 @@
+{
+  "prosthetic_2mm": {
+    "stl_path": "/Volumes/mini-m4-2tb/src/3D/dumb-bunny/output/dumb_bunny_face_prosthetic_2mm.stl",
+    "web_stl_path": "/Volumes/mini-m4-2tb/src/3D/dumb-bunny/docs/assets/site/face_prosthetic_2mm_web_preview.stl",
+    "web_tris": 14500,
+    "verts": 77094,
+    "faces": 154184,
+    "shells_before_clean": 1,
+    "boundary_edges": 0,
+    "non_manifold_edges": 0
+  },
+  "glb": {
+    "glb_path": "/Volumes/mini-m4-2tb/src/3D/dumb-bunny/output/dumb_bunny_repaired.glb",
+    "glb_bytes": 2476876,
+    "web_glb_path": "/Volumes/mini-m4-2tb/src/3D/dumb-bunny/docs/assets/site/dumb_bunny_textured.glb",
+    "web_glb_bytes": 1675444
+  },
+  "threemf": {
+    "threemf_path": "/Volumes/mini-m4-2tb/src/3D/dumb-bunny/output/dumb_bunny_repaired.3mf",
+    "threemf_bytes": 2874590,
+    "total_verts": 111718,
+    "total_tris": 223404,
+    "zones": {
+      "DumbBunny_PinkVelour": {
+        "verts": 74422,
+        "tris": 148840,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "color": "#967274FF"
+      },
+      "DumbBunny_OliveCloth": {
+        "verts": 10172,
+        "tris": 20320,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "color": "#856845FF"
+      },
+      "DumbBunny_RubberFace": {
+        "verts": 27124,
+        "tris": 54244,
+        "boundary_edges": 0,
+        "non_manifold_edges": 0,
+        "color": "#C5A179FF"
+      }
+    }
+  }
+}

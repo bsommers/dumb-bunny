@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-18T19:25:48",
+  "timestamp": "2026-11-23T07:21:33",
   "overall_pass": true,
   "summary": {
     "full_stl_pass": true,
@@ -180,8 +180,8 @@
     "exists": true,
     "pass": true,
     "issues": [],
-    "file_size_bytes": 5176571,
-    "file_size_human": "4.94 MB",
+    "file_size_bytes": 5453712,
+    "file_size_human": "5.20 MB",
     "format": "zstd_compressed_blend"
   },
   "renders": {
